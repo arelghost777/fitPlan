@@ -1,7 +1,14 @@
-import { Exercise, Program } from "@/types";
+import { Exercise } from "@/types";
 import ExerciseCard from "./ExerciseCard";
 
-export default function WorkoutSession({ title, sectionData }: { title: string; sectionData: Program }) {
+// On définit le type de sectionData pour qu'il soit flexible 
+// (un objet dont les clés sont des muscles et les valeurs sont des tableaux d'exercices)
+interface WorkoutSessionProps {
+  title?: string;
+  sectionData: Record<string, Exercise[]>;
+}
+
+export default function WorkoutSession({ title, sectionData }: WorkoutSessionProps) {
   return (
     <section>
       {title && (
@@ -12,12 +19,14 @@ export default function WorkoutSession({ title, sectionData }: { title: string; 
       
       {Object.entries(sectionData).map(([muscleGroup, exercises]) => (
         <div key={muscleGroup} className="mb-10 last:mb-0">
-          <h3 className="text-xs font-bold tracking-widest uppercase mb-4 bg-red-500 border border-zinc-800 px-3 py-2 rounded-lg inline-block">
+          {/* Label de groupe musculaire */}
+          <h3 className="text-[10px] font-black tracking-[0.2em] uppercase mb-4 bg-zinc-800 text-zinc-300 border border-zinc-700 px-4 py-1.5 rounded-full inline-block">
             {muscleGroup}
           </h3>
+          
           <div className="grid gap-4 sm:grid-cols-1">
-            {(exercises as Exercise[]).map((ex, i) => (
-              <ExerciseCard key={i} exercise={ex} />
+            {exercises.map((ex, i) => (
+              <ExerciseCard key={`${muscleGroup}-${i}`} exercise={ex} />
             ))}
           </div>
         </div>
