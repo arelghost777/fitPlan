@@ -22,22 +22,43 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://votre-site.com"), // Remplacez par votre domaine
+  metadataBase: new URL("https://fit-track-byghost.vercel.app"),
   title: {
     default: "FitTrack | Programme d'entraînement personnalisé",
     template: "%s | FitTrack",
   },
   description: "Optimisez vos performances avec FitTrack. Découvrez nos programmes d'entraînement complets pour la musculation, la force et la prise de masse.",
   keywords: ["musculation", "entraînement", "fitness", "programme force", "FitTrack"],
-  authors: [{ name: "Votre Nom/Entreprise" }],
+  authors: [{ name: "Arel Tohoubi" }],
+  
+  // Configuration Open Graph complète
   openGraph: {
     title: "FitTrack | Performance & Musculation",
     description: "Le dashboard ultime pour suivre vos blocs de programmation sportive.",
-    url: "https://votre-site.com",
+    url: "https://fit-track-byghost.vercel.app",
     siteName: "FitTrack",
     locale: "fr_FR",
     type: "website",
+    // Ajout de l'image de partage (créez un fichier og-image.png dans /public)
+    images: [
+      {
+        url: "/og-image.png", 
+        width: 1200,
+        height: 630,
+        alt: "FitTrack - Dashboard de performance",
+      },
+    ],
   },
+
+  // Configuration Twitter (pour que le partage soit aussi beau sur X)
+  twitter: {
+    card: "summary_large_image",
+    title: "FitTrack | Performance & Musculation",
+    description: "Le dashboard ultime pour suivre vos blocs de programmation sportive.",
+    images: ["/og-image.png"], // Même image que pour OpenGraph
+    creator: "@votre_handle", // Optionnel : votre pseudo Twitter
+  },
+
   robots: {
     index: true,
     follow: true,

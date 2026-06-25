@@ -2,6 +2,7 @@ import WorkoutSession from "@/components/WorkoutSession";
 import { program } from "@/data/exercices";
 import Link from "next/link";
 import { Metadata } from "next";
+import Image from "next/image";
 
 // Optionnel : Ajout de métadonnées pour le SEO statique
 export const metadata: Metadata = {
@@ -21,13 +22,17 @@ export default function GymProgramPage() {
 
       <div className="relative max-w-5xl mx-auto px-4 py-16 sm:px-6 lg:px-8">
         <header className="mb-16 text-center">
-          <span className="text-xs font-bold tracking-widest text-amber-500 uppercase bg-amber-500/10 px-3 py-1.5 rounded-full border border-amber-500/20">
-            Performance Dashboard
-          </span>
-          <h1 className="mt-4 text-4xl sm:text-6xl font-black tracking-tighter text-white italic">
-            Fit<span className="text-amber-500">Track</span> Plan
-          </h1>
-          <p className="mt-3 text-zinc-400 text-sm sm:text-base max-w-md mx-auto font-light">
+          <div className="h-28 w-auto flex items-center ">
+            <Image 
+              src="/logo1.png" 
+              width={300} 
+              height={100} 
+              alt="Logo de FitTrack" 
+              className="w-full h-full object-contain" 
+              priority // Ajouté pour optimiser le chargement immédiat du logo
+            />
+          </div>
+          <p className="mt-3 text-zinc-400 text-sm sm:text-base max-w-md px-6 mx-auto font-light">
             Optimisation de la masse et de la force. Suivez vos blocs de programmation.
           </p>
         </header>
