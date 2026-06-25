@@ -1,65 +1,63 @@
-import Image from "next/image";
+import WorkoutSession from "@/components/WorkoutSession";
+import { program } from "@/data/exercices";
+import Link from "next/link";
 
-export default function Home() {
+export default function GymProgramPage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <main className="min-h-screen  text-zinc-50 antialiased selection:bg-amber-500 selection:text-zinc-950 relative overflow-hidden">
+      {/* Halo lumineux d'arrière-plan discret (effet premium) */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[350px] bg-gradient-to-b from-amber-500/10 to-transparent blur-3xl pointer-events-none" />
+
+      <div className="relative max-w-5xl mx-auto px-4 py-16 sm:px-6 lg:px-8">
+        
+        {/* Header Style ProGym */}
+        <header className="mb-16 text-center">
+          <span className="text-xs font-bold tracking-widest text-amber-500 uppercase bg-amber-500/10 px-3 py-1.5 rounded-full border border-amber-500/20">
+            Performance Dashboard
+          </span>
+          <h1 className="mt-4 text-4xl sm:text-6xl font-black tracking-tighter text-white uppercase italic">
+            PRO<span className="text-amber-500">GYM</span> ELITE
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-3 text-zinc-400 text-sm sm:text-base max-w-md mx-auto font-light">
+            Optimisation de la masse et de la force. Suivez vos blocs de programmation.
           </p>
+        </header>
+
+        {/* Navigation Rapide vers les Séances Spécifiques */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-16">
+          {Object.keys(program).map((day) => {
+            // Crée un slug propre (ex: "Pecs + Tri" -> "pecs-triceps")
+            const slug = day.toLowerCase().replace(/\s+/g, '').replace(/\+/g, '-').replace(/\é/g, 'e');
+            return (
+              <Link 
+                key={day}
+                href={`/exercices/${slug}`}
+                className="group relative block p-6 bg-zinc-900/60 border border-zinc-800/80 rounded-xl hover:border-amber-500/40 transition-all duration-300 backdrop-blur-sm shadow-xl"
+              >
+                <div className="absolute inset-0 bg-gradient-to-br from-amber-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest block mb-1">Focus Target</span>
+                <h3 className="text-lg font-black text-white group-hover:text-amber-400 transition-colors uppercase tracking-tight">{day}</h3>
+                <div className="mt-4 text-xs text-amber-500 font-bold inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                  Ouvrir l'entraînement <span>→</span>
+                </div>
+              </Link>
+            );
+          })}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Affichage du flux de programmation global */}
+        <div className="space-y-16">
+          {Object.entries(program).map(([day, sectionData]) => (
+            <div key={day} className="bg-zinc-900/20 border border-zinc-900/60 rounded-2xl p-2 sm:p-8 backdrop-blur-sm">
+              <WorkoutSession 
+                title={day} 
+                sectionData={sectionData} 
+              />
+            </div>
+          ))}
         </div>
-      </main>
-    </div>
+
+      </div>
+    </main>
   );
 }
