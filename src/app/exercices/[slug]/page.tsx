@@ -21,7 +21,7 @@ export default async function WorkoutPage({ params }: { params: { slug: string }
     notFound();
   }
 
-  const sessionData = program[matchedKey as keyof typeof program];
+  const sessionData = program;
 
   return (
     <main className="min-h-screen bg-zinc-950 text-zinc-100 py-16 px-4">

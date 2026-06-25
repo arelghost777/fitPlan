@@ -74,7 +74,7 @@ export default function ExerciseCard({ exercise }: { exercise: Exercise }) {
         
         {/* Contenu */}
         <div className={`${exercise.images && exercise.images.length > 0 ? 'md:col-span-9 p-5' : 'md:col-span-12 p-5'}`}>
-          <div className="flex items-center justify-between gap-2 mb-8">
+          <div className="flex items-center justify-between gap-2">
             <h4 className="text-lg font-bold text-white tracking-tight group-hover:text-amber-400 transition-colors">
               {exercise.name}
             </h4>

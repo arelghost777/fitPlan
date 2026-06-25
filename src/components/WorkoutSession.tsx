@@ -1,7 +1,7 @@
-import { Exercise } from "@/types";
+import { Exercise, Program } from "@/types";
 import ExerciseCard from "./ExerciseCard";
 
-export default function WorkoutSession({ title, sectionData }: { title: string; sectionData: Record<string, unknown[]> }) {
+export default function WorkoutSession({ title, sectionData }: { title: string; sectionData: Program }) {
   return (
     <section>
       {title && (
